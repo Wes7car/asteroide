@@ -1,0 +1,17 @@
+{
+  "name": "asteroids",
+  "version": "1.0.0",
+  "description": "Asteroids modernizado com arquitetura modular ES Modules",
+  "type": "module",
+  "scripts": {
+    "dev":     "vite",
+    "build":   "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "firebase": "^10.12.0"
+  },
+  "devDependencies": {
+    "vite": "^5.2.0"
+  }
+}

@@ -1,0 +1,178 @@
+/* ── Reset ────────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+html, body {
+  background: #000;
+  min-height: 100vh;
+}
+
+/* ── Wrap: coluna centralizada ───────────────────────────────────────────── */
+#wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  background: #000;
+}
+
+/* ── HUD ─────────────────────────────────────────────────────────────────── */
+#hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 680px;
+  max-width: 100%;
+  padding: 8px 4px;
+  font-family: 'Courier New', monospace;
+  color: #0ff;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+/* ── Game container: envolve canvas + overlay ────────────────────────────── */
+#game-container {
+  position: relative;   /* overlay se posiciona dentro deste */
+  width: 680px;
+  height: 480px;
+  flex-shrink: 0;
+}
+
+/* ── Canvas ──────────────────────────────────────────────────────────────── */
+canvas {
+  display: block;
+  background: #000;
+  border: 1px solid #1a2a3a;
+  width: 680px;
+  height: 480px;
+}
+
+/* ── Overlay (menu / pausa / game over) ──────────────────────────────────── */
+#overlay {
+  position: absolute;
+  inset: 0;             /* cobre exatamente o #game-container */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.87);
+  font-family: 'Courier New', monospace;
+  color: #0ff;
+  text-align: center;
+  padding: 24px 32px;
+}
+
+#overlay h1 {
+  font-size: 36px;
+  letter-spacing: 6px;
+  margin-bottom: 8px;
+  color: #fff;
+  text-shadow: 0 0 20px #0ff;
+}
+
+#overlay p {
+  font-size: 13px;
+  color: #8af;
+  margin: 6px 0;
+  letter-spacing: 1px;
+  line-height: 1.6;
+}
+
+#overlay .start-btn {
+  margin-top: 24px;
+  padding: 10px 32px;
+  background: transparent;
+  border: 1px solid #0ff;
+  color: #0ff;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+#overlay .start-btn:hover,
+#overlay .start-btn:focus-visible {
+  background: #0ff;
+  color: #000;
+  outline: none;
+}
+
+/* ── Controles mobile ────────────────────────────────────────────────────── */
+#mobile-controls {
+  display: none;
+  width: 680px;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+}
+
+.ctrl-btn {
+  background: rgba(0, 255, 255, 0.08);
+  border: 1px solid rgba(0, 255, 255, 0.5);
+  color: #0ff;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 12px 14px;
+  cursor: pointer;
+  border-radius: 4px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  min-width: 72px;
+  text-align: center;
+  transition: background 0.1s;
+}
+
+.ctrl-btn:active {
+  background: rgba(0, 255, 255, 0.3);
+}
+
+/* ── Responsivo: viewport menor que o canvas ─────────────────────────────── */
+@media (max-width: 720px) {
+  #mobile-controls {
+    display: flex !important;
+    width: 100%;
+  }
+
+  #hud {
+    width: 100%;
+    font-size: 12px;
+    letter-spacing: 1px;
+    padding: 6px 8px;
+  }
+
+  /* Escala o game-container para caber na tela */
+  #game-container {
+    width: 100vw;
+    height: calc(100vw * 480 / 680);
+    max-height: 60vh;
+  }
+
+  #game-container canvas,
+  #game-container #overlay {
+    width: 100%;
+    height: 100%;
+  }
+
+  .ctrl-btn {
+    padding: 14px 12px;
+    font-size: 10px;
+    min-width: 60px;
+  }
+}
+
+@media (max-width: 400px) {
+  .ctrl-btn {
+    padding: 12px 8px;
+    min-width: 50px;
+    font-size: 9px;
+  }
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asteroids</title>
+  <link rel="stylesheet" href="asteroids_game.css">
+</head>
+<body>
+  <div id="wrap">
+
+    <!-- HUD — sempre com 680px de largura lógica -->
+    <div id="hud">
+      <span>SCORE: <span id="score-disp" aria-live="polite">0</span></span>
+      <span>LEVEL: <span id="level-disp">1</span></span>
+      <span>LIVES: <span id="lives-disp" aria-live="polite">♦♦♦</span></span>
+      <span>HI: <span id="hi-disp">0</span></span>
+    </div>
+
+    <!-- Container que envolve canvas + overlay juntos para escalar como um bloco -->
+    <div id="game-container">
+      <canvas id="c" width="680" height="480"
+              role="img" aria-label="Área de jogo Asteroids"></canvas>
+
+      <div id="overlay" role="dialog" aria-modal="true">
+        <h1 id="overlay-title">ASTEROIDS</h1>
+        <p  id="overlay-subtitle">← → Girar &nbsp;|&nbsp; ↑ Impulso &nbsp;|&nbsp; ESPAÇO Atirar</p>
+        <p  id="overlay-info">S Escudo &nbsp;|&nbsp; H Hyperspace &nbsp;|&nbsp; ESC Pausa &nbsp;|&nbsp; M Mudo</p>
+        <button class="start-btn" id="overlay-btn" autofocus>[ INICIAR ]</button>
+      </div>
+    </div>
+
+    <!-- Controles mobile -->
+    <div id="mobile-controls" aria-label="Controles do jogo">
+      <button class="ctrl-btn" id="btnLeft"       aria-label="Girar à esquerda">◀ GIRAR</button>
+      <button class="ctrl-btn" id="btnThrust"     aria-label="Propulsão">▲ IMPULSO</button>
+      <button class="ctrl-btn" id="btnShield"     aria-label="Ativar escudo">◉ ESCUDO</button>
+      <button class="ctrl-btn" id="btnFire"       aria-label="Atirar">● ATIRAR</button>
+      <button class="ctrl-btn" id="btnRight"      aria-label="Girar à direita">GIRAR ▶</button>
+      <button class="ctrl-btn" id="btnHyperspace" aria-label="Hyperspace">⚡ HIPER</button>
+    </div>
+
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asteroids</title>
+  <link rel="stylesheet" href="asteroids_game.css">
+</head>
+<body>
+  <div id="wrap">
+    <div id="hud">
+      <span>SCORE: <span id="score-disp">0</span></span>
+      <span>LEVEL: <span id="level-disp">1</span></span>
+      <span>LIVES: <span id="lives-disp">♦♦♦</span></span>
+      <span>HI: <span id="hi-disp">0</span></span>
+    </div>
+    <canvas id="c" width="680" height="480"></canvas>
+    <div id="overlay">
+      <h1>ASTEROIDS</h1>
+      <p>← → Girar &nbsp;|&nbsp; ↑ Impulso &nbsp;|&nbsp; ESPAÇO Atirar</p>
+      <p style="color:#555;">S para escudo (10 energia) &nbsp;|&nbsp; Hyperspace: H</p>
+      <button class="start-btn" id="startBtn">[ INICIAR ]</button>
+    </div>
+    <div id="mobile-controls">
+      <button class="ctrl-btn" id="btnLeft">◀ GIRAR</button>
+      <button class="ctrl-btn" id="btnThrust">▲ IMPULSO</button>
+      <button class="ctrl-btn" id="btnFire">● ATIRAR</button>
+      <button class="ctrl-btn" id="btnRight">GIRAR ▶</button>
+    </div>
+  </div>
+  <script src="asteroids_game.js"></script>
+</body>
+</html>
